@@ -131,7 +131,6 @@ dmypy.json
 
 # IDE
 .idea/
-.vscode/
 
 # macos
 *.DS_Store
@@ -144,7 +143,6 @@ docs/.build
 
 core
 */ckpt/*
-.vscode
 .nfs*
 *jianh*
 *test_scripts*

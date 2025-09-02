@@ -1,0 +1,40 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+
+        {
+            "name": "Python Debugger: DeepSpeed",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "deepspeed",
+            "console": "integratedTerminal",
+            "args": [
+                "openrlhf.cli.train_dpo",
+                "--save_path=./checkpoint/devstral_sft_0821",
+                "--save_steps=-1",
+                "--logging_steps", "1",
+                "--eval_steps", "-1",
+                "--train_batch_size", "256",
+                "--micro_train_batch_size", "1",
+                "--pretrain", "${env:HOME}/models/devstral_sft_0821",
+                "--bf16",
+                "--max_epochs", "1",
+                "--max_len", "8192",
+                "--zero_stage", "3",
+                "--learning_rate", "5e-7",
+                "--beta", "0.1",
+                "--dataset", "${env:HOME}/datasets/preference_dataset_mixture2_and_safe_pku",
+                "--apply_chat_template",
+                "--chosen_key", "chosen",
+                "--rejected_key", "rejected",
+                "--packing_samples",
+                "--attn_implementation", "flash_attention_2",
+                "--load_checkpoint",
+                "--gradient_checkpointing"
+            ]
+        }
+    ]
+}
